@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impresiones 3D La Serena</title>
+<meta name="claude:search" content="Sitio web de un taller de impresión 3D: catálogo de piezas con dibujos, cotizador de precio por gramos y horas, formulario de pedido que llega por correo o WhatsApp y sección de pago por transferencia con botón para copiar los datos. Estilo oscuro tipo taller con una impresora 3D ilustrada imprimiendo un barco y acentos rojo filamento. Parecido a una tienda en línea pequeña o landing page de emprendimiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#111214);--ink:light-dark(#141518,#efeee9);--mut:light-dark(#5d6066,#a3a5ab);--card:light-dark(#fff,#1b1c20);--line:light-dark(#dcdad4,#2c2e33);--red:#e4002b;--deep:#141518}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Impact,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.5vw,46px)}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--red);color:#fff}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Archivo,sans-serif;font-stretch:112%;font-size:19px;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav b i{width:22px;height:22px;background:var(--red);border-radius:5px;display:inline-block;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 4px;opacity:.85}
+nav a:hover{opacity:1}
+@media(max-width:560px){nav .hide{display:none}}
+</style>
+<nav>
+  <b><i></i>Impresiones 3D La Serena</b>
+  <a href="#catalogo">Catálogo</a>
+  <a href="#cotizar" class="hide">Cotizar</a>
+  <a href="#pago" class="hide">Pago</a>
+  <a href="#pedido" class="btn" style="min-height:40px">Hacer pedido</a>
+</nav>
+
+<style>
+.hero{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,60px)}
+.hero p{color:#c9cad0;max-width:34em;font-size:17px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .facts{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.hero .facts div{font-size:14px;color:#a3a5ab}
+.hero .facts strong{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:28px;color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+@keyframes nz{0%,100%{transform:translateX(0)}50%{transform:translateX(70px)}}
+.nz{animation:nz 3.2s ease-in-out infinite}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{max-width:440px;margin:0 auto}}
+</style>
+<header class="band hero">
+  <div>
+    <h1>Lo imaginas, lo imprimimos en La Serena</h1>
+    <p>Piezas a pedido, regalos personalizados, repuestos y maquetas. Elige del catálogo o envíanos tu idea, cotiza en segundos y haz tu pedido directo por WhatsApp.</p>
+    <div class="cta">
+      <a class="btn" href="#catalogo">Ver catálogo</a>
+      <a class="btn alt" href="#cotizar">Cotizar mi pieza</a>
+    </div>
+    <div class="facts">
+      <div><strong>PLA y PETG</strong>materiales</div>
+      <div><strong>4 colores</strong>en stock, más a pedido</div>
+      <div><strong>Retiro o envío</strong>en La Serena y Coquimbo</div>
+    </div>
+  </div>
+  <svg viewBox="0 0 460 400" role="img" aria-label="Impresora 3D imprimiendo un barco">
+    <defs>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d44"/><stop offset="1" stop-color="#22242a"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb4c8" stop-opacity=".22"/><stop offset="1" stop-color="#9fb4c8" stop-opacity=".05"/></linearGradient>
+    </defs>
+    <ellipse cx="230" cy="378" rx="190" ry="14" fill="#000" opacity=".35"/>
+    <rect x="50" y="20" width="360" height="352" rx="18" fill="url(#gl)"/>
+    <rect x="50" y="20" width="360" height="10" rx="5" fill="#4a4d55"/>
+    <rect x="72" y="46" width="316" height="262" rx="8" fill="#0c0d10"/>
+    <rect x="72" y="46" width="316" height="262" rx="8" fill="url(#glass)"/>
+    <rect x="82" y="70" width="296" height="6" rx="3" fill="#55585f"/>
+    <g class="nz">
+      <rect x="150" y="62" width="58" height="46" rx="6" fill="#d9d9d6"/>
+      <rect x="150" y="62" width="58" height="10" rx="5" fill="#fff"/>
+      <rect x="168" y="108" width="22" height="10" fill="#9a9ca1"/>
+      <path d="M173 118h12l-6 9z" fill="#c8a24a"/>
+      <circle cx="179" cy="130" r="3" fill="#ff5a36"/>
+    </g>
+    <g transform="translate(150 196)">
+      <path d="M0 72h150l-22 30H22z" fill="#e4002b"/>
+      <path d="M22 102h106l4-6H18z" fill="#9e001e"/>
+      <rect x="40" y="30" width="62" height="42" rx="3" fill="#e4002b"/>
+      <rect x="52" y="40" width="16" height="16" rx="8" fill="#0c0d10"/>
+      <rect x="76" y="40" width="16" height="16" rx="3" fill="#0c0d10"/>
+      <rect x="60" y="6" width="30" height="24" rx="3" fill="#ff2a4d"/>
+      <rect x="68" y="-4" width="14" height="12" rx="2" fill="#e4002b"/>
+      <g stroke="#000" stroke-opacity=".18" stroke-width="1.4">
+        <path d="M6 80h138M12 88h126M18 96h114M40 38h62M40 48h62M40 58h62M40 66h62M60 14h30M60 22h30"/>
+      </g>
+      <path d="M40 30h62v6H40z" fill="#fff" opacity=".18"/>
+    </g>
+    <rect x="96" y="298" width="268" height="10" rx="3" fill="#2d2f35"/>
+    <rect x="96" y="298" width="268" height="3" fill="#6b6e75"/>
+    <rect x="72" y="320" width="316" height="38" rx="8" fill="#2a2c32"/>
+    <rect x="300" y="329" width="66" height="20" rx="4" fill="#0c0d10"/>
+    <rect x="306" y="334" width="34" height="4" rx="2" fill="#49d17d"/>
+    <rect x="306" y="341" width="22" height="3" rx="1.5" fill="#6b6e75"/>
+    <circle cx="96" cy="339" r="6" fill="#e4002b"/>
+    <text x="112" y="344" fill="#a3a5ab" font-family="Inter,sans-serif" font-size="13">Imprimiendo · 64%</text>
+  </svg>
+</header>
+
+<style>
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item .pic{aspect-ratio:4/3;display:grid;place-items:center}
+.item .pic svg{width:62%;height:auto}
+.item div.b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font-size:20px;margin:0}
+.item p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.item .price{font-family:Archivo,sans-serif;font-stretch:112%;font-size:22px}
+.item button{min-height:44px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="band" id="catalogo">
+  <div class="wrap">
+    <h2>Catálogo</h2>
+    <p style="color:var(--mut);max-width:44em;margin:0 0 18px">Precios desde, en PLA. El color se elige al pedir. ¿No está lo que buscas? Cotízalo abajo o mándanos tu archivo.</p>
+    <div class="chips" id="filters"></div>
+    <div class="cat" id="cat"></div>
+    <p class="note" style="margin-top:14px">Productos y precios de ejemplo: se reemplazan por los reales del taller.</p>
+  </div>
+</section>
+
+<style>
+.quote{background:var(--red);color:#fff}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.quote p{color:#ffe1e6}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.quote input,.quote select{border-color:transparent}
+.total{background:var(--deep);border-radius:18px;padding:22px;color:#fff}
+.total .big{font-family:Archivo,sans-serif;font-stretch:112%;font-size:clamp(40px,6vw,58px);line-height:1}
+.total ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.total li{display:flex;justify-content:space-between;gap:10px;color:#c9cad0;font-size:15px}
+.total li span:last-child{color:#fff;font-weight:600}
+@media(max-width:760px){.qgrid{grid-template-columns:1fr}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}}
+</style>
+<section class="band quote" id="cotizar">
+  <div class="wrap qgrid">
+    <div>
+      <h2>Cotiza tu pieza</h2>
+      <p>Si tienes el archivo, Bambu Studio u otro laminador te dice cuántos gramos y horas toma. Si no, déjalo aproximado y te confirmamos el precio final por WhatsApp.</p>
+      <div class="fields">
+        <label>Material<select id="q-mat"></select></label>
+        <label>Cantidad<input id="q-qty" type="number" min="1" value="1" inputmode="numeric"></label>
+        <label>Peso (gramos)<input id="q-g" type="number" min="1" value="40" inputmode="decimal"></label>
+        <label>Tiempo (horas)<input id="q-h" type="number" min="0" step="0.5" value="2" inputmode="decimal"></label>
+      </div>
+    </div>
+    <div class="total" aria-live="polite">
+      <div style="color:#a3a5ab;font-size:15px">Precio estimado</div>
+      <div class="big" id="q-total"></div>
+      <ul id="q-break"></ul>
+      <button class="btn" id="q-use" type="button" style="width:100%">Pedir con este precio</button>
+      <p class="note" style="color:#a3a5ab;margin:12px 0 0">Tarifas de ejemplo: el taller las ajusta.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.order{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px)}
+.order form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.order .full{grid-column:1/-1}
+.preview{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;align-self:start}
+.bubble{background:#d9fdd3;color:#111;border-radius:14px 14px 4px 14px;padding:12px 14px;white-space:pre-wrap;font-size:15px;margin:12px 0}
+.err{color:var(--red);font-weight:600;font-size:15px;min-height:1.4em;grid-column:1/-1;margin:0}
+@media(max-width:760px){.order{grid-template-columns:1fr}}
+@media(max-width:420px){.order form{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pedido">
+  <div class="wrap">
+    <div id="gracias" hidden style="background:#1f8a4c;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:20px;font-weight:600">¡Pedido recibido! Te contactaremos pronto para confirmar precio y fecha.</div>
+    <h2>Haz tu pedido</h2>
+    <p style="color:var(--mut);max-width:44em;margin:0 0 22px">Completa los datos y toca Enviar pedido: nos llega al instante. Si prefieres, también puedes mandarlo por WhatsApp. Te confirmamos el precio final y pagas por <a href="#pago">transferencia</a>.</p>
+    <div class="order">
+      <form id="f" novalidate method="POST" action="https://formsubmit.co/Impresiones3dlaserena@gmail.com">
+        <input type="hidden" name="_subject" id="h-subject" value="Nuevo pedido web">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="h-next" value="">
+        <input type="hidden" name="Producto" id="h-prod">
+        <input type="hidden" name="Cotizacion" id="h-quote">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <label>Tu nombre<input id="o-name" name="Nombre" autocomplete="name" placeholder="Ej: Camila Rojas"></label>
+        <label>Teléfono<input id="o-phone" name="Telefono" type="tel" autocomplete="tel" placeholder="+56 9 ..."></label>
+        <label class="full">Correo (opcional)<input id="o-mail" name="email" type="email" autocomplete="email" placeholder="para responderte por correo"></label>
+        <label class="full">Producto<select id="o-prod"></select></label>
+        <label>Color<select id="o-color" name="Color"></select></label>
+        <label>Cantidad<input id="o-qty" name="Cantidad" type="number" min="1" value="1" inputmode="numeric"></label>
+        <label>Entrega<select id="o-deliv" name="Entrega"><option>Retiro en el taller</option><option>Envío La Serena</option><option>Envío Coquimbo</option></select></label>
+        <label>Para cuándo<input id="o-date" name="Para_cuando" type="date"></label>
+        <label class="full">Detalles o idea<textarea id="o-notes" name="Detalles" placeholder="Nombre para el llavero, medidas, link al modelo..."></textarea></label>
+        <p class="err" id="o-err" role="alert"></p>
+        <button class="btn full" id="o-mailbtn" type="submit">Enviar pedido</button>
+        <a class="btn alt full" id="o-send" href="#" target="_blank" rel="noopener">O enviarlo por WhatsApp</a>
+      </form>
+      <aside class="preview">
+        <strong>Resumen de tu pedido</strong>
+        <div class="bubble" id="o-prev"></div>
+        <button class="btn alt" id="o-copy" type="button" style="width:100%">Copiar mensaje</button>
+        <p class="note" id="o-wa" style="margin:12px 0 0"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.pay{background:var(--card);border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 28px}
+.steps div{border-top:4px solid var(--red);padding-top:12px}
+.steps strong{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:20px;margin-bottom:4px}
+.steps p{margin:0;color:var(--mut);font-size:15px}
+.bank{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--deep);color:#fff;border-radius:18px;padding:22px}
+.bank dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0}
+.bank dt{color:#a3a5ab}
+.bank dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.steps{grid-template-columns:1fr}.bank{grid-template-columns:1fr}}
+</style>
+<section class="band pay" id="pago">
+  <div class="wrap">
+    <h2>Cómo pagar</h2>
+    <div class="steps">
+      <div><strong>Pides</strong><p>Envías tu pedido por WhatsApp desde esta página.</p></div>
+      <div><strong>Confirmamos</strong><p>Te respondemos con el precio final y la fecha de entrega.</p></div>
+      <div><strong>Transfieres</strong><p>Pagas por transferencia y mandas el comprobante por WhatsApp. Ahí empezamos a imprimir.</p></div>
+    </div>
+    <div class="bank">
+      <dl id="bank"></dl>
+      <button class="btn" id="b-copy" type="button">Copiar datos</button>
+    </div>
+    <p class="note" style="margin-top:12px">Datos bancarios de ejemplo: se reemplazan por los del taller.</p>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#c9cad0;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-family:Archivo,sans-serif;font-stretch:112%;font-size:20px}
+footer p{margin:4px 0 0;font-size:15px}
+</style>
+<footer class="band">
+  <div><b>Impresiones 3D La Serena</b><p>Impresión 3D a pedido · La Serena, Chile</p></div>
+  <div><p id="f-wa"></p><p>Lunes a sábado, 10:00 a 19:00</p></div>
+</footer>
+
+<script>
+{
+const WA='56955555555'; // número de ejemplo: reemplazar por el WhatsApp del taller
+const BANK=[['Nombre','Nombre Apellido'],['RUT','11.111.111-1'],['Banco','Banco Ejemplo'],['Tipo de cuenta','Cuenta Vista'],['N° de cuenta','000000000'],['Correo','correo@ejemplo.cl']]; // datos de ejemplo
+const RATE={base:1500,hour:600}; // tarifas de ejemplo en CLP
+const MATS=[{n:'PLA',g:35},{n:'PLA Silk',g:45},{n:'PETG',g:45},{n:'TPU flexible',g:70}];
+const COLORS=['Negro','Blanco','Rojo','Gris','Otro (a pedido)'];
+const C={red:'#e4002b',ink:'#2b2d33',gray:'#9a9ca1',white:'#f4f4f2'};
+const svg={
+ boat:`<svg viewBox="0 0 100 80"><path d="M6 52h88l-14 18H20z" fill="${C.red}"/><rect x="28" y="32" width="40" height="20" rx="2" fill="${C.red}"/><rect x="40" y="18" width="20" height="14" rx="2" fill="#ff2a4d"/><circle cx="40" cy="42" r="5" fill="#111"/><path d="M6 58h88M10 64h80" stroke="#000" stroke-opacity=".2"/></svg>`,
+ key:`<svg viewBox="0 0 100 80"><circle cx="24" cy="40" r="10" fill="none" stroke="${C.gray}" stroke-width="4"/><rect x="32" y="22" width="62" height="36" rx="9" fill="${C.ink}"/><text x="63" y="46" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#fff">SOFÍA</text></svg>`,
+ pot:`<svg viewBox="0 0 100 80"><path d="M50 30c-4-14 8-24 14-26-2 10-6 18-14 26zM50 30c2-12-8-20-14-22 2 9 6 16 14 22z" fill="#3fa35b"/><path d="M24 32h52l-7 42H31z" fill="${C.white}" stroke="${C.gray}"/><path d="M27 44h46M28 54h44M30 64h40" stroke="${C.gray}" stroke-opacity=".6"/></svg>`,
+ wing:`<svg viewBox="0 0 100 80"><path d="M8 36h84l-4 10H12z" fill="${C.red}"/><path d="M12 46h76l-3 8H15z" fill="#9e001e"/><rect x="6" y="22" width="8" height="40" rx="2" fill="${C.ink}"/><rect x="86" y="22" width="8" height="40" rx="2" fill="${C.ink}"/><rect x="40" y="54" width="4" height="16" fill="${C.ink}"/><rect x="56" y="54" width="4" height="16" fill="${C.ink}"/></svg>`,
+ phone:`<svg viewBox="0 0 100 80"><path d="M24 72h52l-8-16H32z" fill="${C.ink}"/><path d="M36 58l10-46 8 2-8 44z" fill="${C.ink}"/><rect x="40" y="8" width="30" height="50" rx="5" transform="rotate(12 55 33)" fill="#111"/><rect x="44" y="13" width="22" height="38" rx="3" transform="rotate(12 55 33)" fill="#5b8fd1"/></svg>`,
+ hook:`<svg viewBox="0 0 100 80"><rect x="18" y="10" width="64" height="16" rx="4" fill="${C.gray}"/><path d="M34 26v26a12 12 0 0 0 24 0v-6" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/><path d="M66 26v20" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/></svg>`,
+ dragon:`<svg viewBox="0 0 100 80"><path d="M10 54c10-4 18-14 30-14s20 10 34 6c6-2 12-8 16-14-2 12-8 22-18 26-14 6-24-4-34-2S20 62 10 54z" fill="#7b5cd6"/><path d="M30 44l4-8 4 8M44 40l4-9 4 9M58 42l4-8 4 8" fill="#5a3fb8"/><circle cx="82" cy="36" r="2" fill="#fff"/></svg>`,
+ custom:`<svg viewBox="0 0 100 80"><path d="M50 10l30 16v30L50 72 20 56V26z" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"/><path d="M20 26l30 16 30-16M50 42v30" stroke="${C.ink}" stroke-width="4" fill="none"/><circle cx="78" cy="16" r="10" fill="${C.red}"/><path d="M78 11v10M73 16h10" stroke="#fff" stroke-width="3"/></svg>`
+};
+const ITEMS=[
+ {id:'benchy',n:'Barquito Benchy',d:'El clásico de la impresión 3D. Ideal de regalo o adorno.',p:3500,cat:'Decoración',pic:'boat',bg:'#ffe3e8'},
+ {id:'llavero',n:'Llavero con nombre',d:'Personalizado con el nombre o texto que quieras.',p:2500,cat:'Personalizado',pic:'key',bg:'#e7e8ec'},
+ {id:'macetero',n:'Macetero geométrico',d:'Para suculentas, con plato inferior.',p:6900,cat:'Hogar',pic:'pot',bg:'#e3f3e6'},
+ {id:'aleron',n:'Alerón F1 escala',d:'Maqueta de alerón de Fórmula 1 para coleccionistas.',p:24900,cat:'Maquetas',pic:'wing',bg:'#ffe3e8'},
+ {id:'soporte',n:'Soporte para celular',d:'Firme y estable para escritorio o velador.',p:4900,cat:'Hogar',pic:'phone',bg:'#e3ecf8'},
+ {id:'gancho',n:'Ganchos de pared (pack 4)',d:'Para llaves, audífonos o mochilas.',p:3900,cat:'Hogar',pic:'hook',bg:'#e7e8ec'},
+ {id:'dragon',n:'Dragón articulado',d:'Se mueve y se dobla. Favorito de los niños.',p:8900,cat:'Decoración',pic:'dragon',bg:'#ece6fb'},
+ {id:'medida',n:'Pieza a medida',d:'Repuestos, prototipos o tu propio diseño.',p:0,cat:'Personalizado',pic:'custom',bg:'#fff1d6'}
+];
+const $=id=>document.getElementById(id);
+const clp=n=>'$'+Math.round(n).toLocaleString('es-CL');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Catálogo
+const cats=['Todo',...new Set(ITEMS.map(i=>i.cat))];
+let curCat='Todo';
+function drawCat(){
+ $('filters').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===curCat}">${esc(c)}</button>`).join('');
+ $('cat').innerHTML=ITEMS.filter(i=>curCat==='Todo'||i.cat===curCat).map(i=>`
+  <article class="item"><div class="pic" style="background:${i.bg}">${svg[i.pic]}</div>
+  <div class="b"><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p>
+  <div class="row"><span class="price">${i.p?'desde '+clp(i.p):'A cotizar'}</span>
+  <button class="btn" type="button" data-pick="${i.id}">Pedir</button></div></div></article>`).join('');
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curCat=b.dataset.c;drawCat()});
+$('cat').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;$('o-prod').value=b.dataset.pick;quoted=null;upd();$('pedido').scrollIntoView()});
+drawCat();
+
+// Cotizador
+$('q-mat').innerHTML=MATS.map((m,i)=>`<option value="${i}">${esc(m.n)} (${clp(m.g)}/g)</option>`).join('');
+let quoted=null;
+function calc(){
+ const m=MATS[+$('q-mat').value]||MATS[0];
+ const g=Math.max(0,+$('q-g').value||0),h=Math.max(0,+$('q-h').value||0),q=Math.max(1,Math.floor(+$('q-qty').value||1));
+ const mat=g*m.g,time=h*RATE.hour,unit=RATE.base+mat+time;
+ return {m,g,h,q,mat,time,unit,total:unit*q};
+}
+function drawQ(){
+ const r=calc();
+ $('q-total').textContent=clp(r.total);
+ $('q-break').innerHTML=[
+  ['Material ('+r.g+' g de '+r.m.n+')',clp(r.mat)],
+  ['Tiempo de máquina ('+r.h+' h)',clp(r.time)],
+  ['Preparación',clp(RATE.base)],
+  ['Por unidad',clp(r.unit)],
+  ['Cantidad',r.q]
+ ].map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+}
+['q-mat','q-g','q-h','q-qty'].forEach(id=>$(id).addEventListener('input',drawQ));
+$('q-use').addEventListener('click',()=>{
+ const r=calc();quoted=r;
+ $('o-prod').value='medida';$('o-qty').value=r.q;
+ upd();$('pedido').scrollIntoView();
+});
+drawQ();
+
+// Pedido
+$('o-prod').innerHTML=ITEMS.map(i=>`<option value="${i.id}">${esc(i.n)}${i.p?' · desde '+clp(i.p):''}</option>`).join('');
+$('o-color').innerHTML=COLORS.map(c=>`<option>${esc(c)}</option>`).join('');
+const fmtDate=v=>{if(!v)return'';const[y,m,d]=v.split('-');return `${d}-${m}-${y}`};
+function msg(){
+ const it=ITEMS.find(i=>i.id===$('o-prod').value)||ITEMS[0];
+ const q=Math.max(1,Math.floor(+$('o-qty').value||1));
+ const L=['Hola! Quiero hacer un pedido 🖨️','',
+  'Producto: '+it.n,
+  'Cantidad: '+q,
+  'Color: '+$('o-color').value];
+ if(it.id==='medida'&&quoted&&quoted.q===q)L.push(`Cotización web: ${quoted.g} g, ${quoted.h} h en ${quoted.m.n} = ${clp(quoted.total)}`);
+ else if(it.p)L.push('Precio referencial: desde '+clp(it.p*q));
+ L.push('Entrega: '+$('o-deliv').value);
+ if($('o-date').value)L.push('Para: '+fmtDate($('o-date').value));
+ if($('o-notes').value.trim())L.push('Detalles: '+$('o-notes').value.trim());
+ L.push('','Nombre: '+($('o-name').value.trim()||'—'));
+ if($('o-phone').value.trim())L.push('Teléfono: '+$('o-phone').value.trim());
+ if($('o-mail').value.trim())L.push('Correo: '+$('o-mail').value.trim());
+ return L.join('\n');
+}
+function upd(){
+ const t=msg();
+ $('o-prev').textContent=t;
+ $('o-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+}
+['o-name','o-phone','o-mail','o-prod','o-color','o-qty','o-deliv','o-date','o-notes'].forEach(id=>$(id).addEventListener('input',upd));
+function check(){
+ if(!$('o-name').value.trim()){$('o-err').textContent='Escribe tu nombre para enviar el pedido.';$('o-name').focus();return false}
+ if(!$('o-phone').value.trim()&&!$('o-mail').value.trim()){$('o-err').textContent='Déjanos un teléfono o correo para confirmarte el pedido.';$('o-phone').focus();return false}
+ $('o-err').textContent='';return true;
+}
+$('o-send').addEventListener('click',e=>{if(!check())e.preventDefault()});
+$('f').addEventListener('submit',e=>{
+ if(!check()){e.preventDefault();return}
+ const it=ITEMS.find(i=>i.id===$('o-prod').value)||ITEMS[0];
+ const q=Math.max(1,Math.floor(+$('o-qty').value||1));
+ $('h-prod').value=it.n;
+ $('h-quote').value=(it.id==='medida'&&quoted&&quoted.q===q)?`${quoted.g} g, ${quoted.h} h en ${quoted.m.n} = ${clp(quoted.total)}`:(it.p?'desde '+clp(it.p*q):'a cotizar');
+ $('h-subject').value='Nuevo pedido web: '+it.n+' x'+q+' - '+$('o-name').value.trim();
+ $('h-next').value=location.href.split('#')[0]+'#gracias';
+ if(window.top!==window){e.preventDefault();$('o-err').textContent='Vista previa: el envío al correo funcionará cuando la página esté publicada en internet.'}
+});
+$('o-copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(msg());$('o-copy').textContent='¡Copiado!'}catch(_){$('o-copy').textContent='No se pudo copiar'}
+ setTimeout(()=>$('o-copy').textContent='Copiar mensaje',1800);
+});
+const waTxt='+'+WA.replace(/^(\d{2})(\d)(\d{4})(\d{4})$/,'$1 $2 $3 $4');
+$('o-wa').textContent='Se envía al WhatsApp '+waTxt+' (número de ejemplo).';
+$('f-wa').textContent='WhatsApp '+waTxt;
+upd();
+if(location.hash==='#gracias'){$('gracias').hidden=false;$('pedido').scrollIntoView()}
+
+// Pago por transferencia
+$('bank').innerHTML=BANK.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+$('b-copy').addEventListener('click',async()=>{
+ const t=BANK.map(([k,v])=>k+': '+v).join('\n');
+ try{await navigator.clipboard.writeText(t);$('b-copy').textContent='¡Copiado!'}catch(_){$('b-copy').textContent='No se pudo copiar'}
+ setTimeout(()=>$('b-copy').textContent='Copiar datos',1800);
+});
+}
+</script>
+</body>
+</html>
