@@ -207,8 +207,8 @@ textarea{min-height:90px;resize:vertical}
         <label class="full">Producto<select id="o-prod"></select></label>
         <label>Color<select id="o-color" name="Color"></select></label>
         <label>Cantidad<input id="o-qty" name="Cantidad" type="number" min="1" value="1" inputmode="numeric"></label>
-        <label>Entrega<select id="o-deliv" name="Entrega"><option>Retiro en el taller</option><option>Envío La Serena</option><option>Envío Coquimbo</option></select></label>
-        <label>Para cuándo<input id="o-date" name="Para_cuando" type="date"></label>
+        <label class="full">Entrega<select id="o-deliv" name="Entrega"><option>Retiro en el taller</option><option>Envío La Serena</option><option>Envío Coquimbo</option></select></label>
+        <p class="full note" style="margin:0;font-size:15px">La fecha de entrega te la confirmamos nosotros al aceptar el pedido, según los trabajos que tengamos en cola.</p>
         <label class="full">Detalles o idea<textarea id="o-notes" name="Detalles" placeholder="Nombre para el llavero, medidas, link al modelo..."></textarea></label>
         <p class="full paybox" id="o-pay"></p>
         <p class="err" id="o-err" role="alert"></p>
@@ -247,7 +247,7 @@ textarea{min-height:90px;resize:vertical}
     <h2>Cómo pagar</h2>
     <div class="steps">
       <div><strong>Pides</strong><p>Envías tu pedido por WhatsApp desde esta página.</p></div>
-      <div><strong>Confirmamos</strong><p>Te respondemos con el precio final y la fecha de entrega.</p></div>
+      <div><strong>Confirmamos</strong><p>Te respondemos con el precio final y la fecha de entrega según nuestra cola de trabajo.</p></div>
       <div><strong>Transfieres</strong><p>Pagas por transferencia y mandas el comprobante. Con el pago recibido empezamos a imprimir.</p></div>
     </div>
     <div class="rule">
@@ -371,7 +371,6 @@ function msg(){
 
  L.push(pay().txt);
  L.push('Entrega: '+$('o-deliv').value);
- if($('o-date').value)L.push('Para: '+fmtDate($('o-date').value));
  if($('o-notes').value.trim())L.push('Detalles: '+$('o-notes').value.trim());
  L.push('','Nombre: '+($('o-name').value.trim()||'—'));
  if($('o-phone').value.trim())L.push('Teléfono: '+$('o-phone').value.trim());
@@ -384,7 +383,7 @@ function upd(){
  $('o-pay').textContent=pay().txt+'. Imprimimos al recibir el pago.';
  $('o-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 }
-['o-name','o-phone','o-mail','o-prod','o-color','o-qty','o-deliv','o-date','o-notes'].forEach(id=>$(id).addEventListener('input',upd));
+['o-name','o-phone','o-mail','o-prod','o-color','o-qty','o-deliv','o-notes'].forEach(id=>$(id).addEventListener('input',upd));
 function check(){
  if(!$('o-name').value.trim()){$('o-err').textContent='Escribe tu nombre para enviar el pedido.';$('o-name').focus();return false}
  if(!$('o-phone').value.trim()&&!$('o-mail').value.trim()){$('o-err').textContent='Déjanos un teléfono o correo para confirmarte el pedido.';$('o-phone').focus();return false}
