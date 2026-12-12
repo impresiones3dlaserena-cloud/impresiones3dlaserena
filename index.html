@@ -262,7 +262,7 @@ footer p{margin:4px 0 0;font-size:15px}
 
 <script>
 {
-const WA='56955555555'; // número de ejemplo: reemplazar por el WhatsApp del taller
+const WA='56981894877'; // WhatsApp del taller
 const BANK=[['Nombre','Nombre Apellido'],['RUT','11.111.111-1'],['Banco','Banco Ejemplo'],['Tipo de cuenta','Cuenta Vista'],['N° de cuenta','000000000'],['Correo','correo@ejemplo.cl']]; // datos de ejemplo
 const RATE={base:1500,hour:600}; // tarifas de ejemplo en CLP
 const MATS=[{n:'PLA',g:35},{n:'PLA Silk',g:45},{n:'PETG',g:45},{n:'TPU flexible',g:70}];
@@ -383,7 +383,7 @@ $('o-copy').addEventListener('click',async()=>{
  setTimeout(()=>$('o-copy').textContent='Copiar mensaje',1800);
 });
 const waTxt='+'+WA.replace(/^(\d{2})(\d)(\d{4})(\d{4})$/,'$1 $2 $3 $4');
-$('o-wa').textContent='Se envía al WhatsApp '+waTxt+' (número de ejemplo).';
+$('o-wa').textContent='Se envía al WhatsApp '+waTxt+'.';
 $('f-wa').textContent='WhatsApp '+waTxt;
 upd();
 if(location.hash==='#gracias'){$('gracias').hidden=false;$('pedido').scrollIntoView()}
