@@ -117,7 +117,7 @@ nav a:hover{opacity:1}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .item .pic{aspect-ratio:4/3;display:grid;place-items:center}
 .item .pic svg{width:62%;height:auto}
-.item .pic img{width:72%;height:80%;object-fit:contain}
+.item .pic img{width:100%;height:100%;object-fit:cover}
 .tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--bg);border-radius:999px;padding:2px 10px}
 .item div.b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .item h3{font-size:20px;margin:0}
@@ -295,16 +295,16 @@ const svg={
  custom:`<svg viewBox="0 0 100 80"><path d="M50 10l30 16v30L50 72 20 56V26z" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"/><path d="M20 26l30 16 30-16M50 42v30" stroke="${C.ink}" stroke-width="4" fill="none"/><circle cx="78" cy="16" r="10" fill="${C.red}"/><path d="M78 11v10M73 16h10" stroke="#fff" stroke-width="3"/></svg>`
 };
 const ITEMS=[
- {id:'cono',n:'Cono fidget en espiral',d:'Se gira y se transforma en las manos. Sale listo de la impresora, sin armar.',p:0,cat:'Fidget toys',img:'img/cono.webp',bg:'#fde7f3'},
- {id:'estrella',n:'Estrella fidget',d:'Estrella de 10 puntas que se pliega y gira. Muy relajante.',p:0,cat:'Fidget toys',img:'img/estrella.webp',bg:'#ece6fb'},
- {id:'cubo',n:'Cubo fidget articulado',d:'Cubo con bisagras y 3 texturas para no soltarlo.',p:0,cat:'Fidget toys',img:'img/cubo.webp',bg:'#eef0f2'},
- {id:'spinner',n:'Spinner de engranajes',d:'Engranajes planetarios que giran en un dedo.',p:0,cat:'Fidget toys',img:'img/spinner.webp',bg:'#eef0f2',plates:6},
- {id:'dragon',n:'Dragón articulado',d:'Dragón de cristal que se mueve y se enrosca. Favorito de grandes y chicos.',p:0,cat:'Decoración',img:'img/dragon.webp',bg:'#e3f0fb'},
- {id:'llavero-f1',n:'Llavero Fórmula 1',d:'Llavero liviano para fanáticos del automovilismo.',p:0,cat:'Fórmula 1',img:'img/llavero-f1.webp',bg:'#ffe3e8'},
- {id:'logo-f1',n:'Logo F1 decorativo',d:'Logo con base para escritorio o repisa, en dos colores.',p:0,cat:'Fórmula 1',img:'img/logo-f1.webp',bg:'#ffe3e8',plates:3},
- {id:'calendario',n:'Calendario F1 2027',d:'Las 24 carreras de la temporada 2027 con sus fechas.',p:0,cat:'Fórmula 1',img:'img/calendario.webp',bg:'#ffe3e8'},
- {id:'soporte-ps5',n:'Soporte mando PS5',d:'Base para dejar el control DualSense ordenado en el escritorio.',p:0,cat:'Gamer y escritorio',img:'img/soporte-ps5.webp',bg:'#eef0f2'},
- {id:'soporte-celular',n:'Soporte para celular',d:'Minimalista, firme y estable para escritorio o velador.',p:0,cat:'Gamer y escritorio',img:'img/soporte-celular.webp',bg:'#eef0f2'},
+ {id:'cono',n:'Cono fidget en espiral',d:'Se gira y se transforma en las manos. Pack de 2 conos, salen listos de la impresora.',p:0,cat:'Fidget toys',img:'img/fotos/cono.webp',bg:'#fde7f3'},
+ {id:'estrella',n:'Estrella fidget',d:'Estrella de 10 puntas con efecto en espiral. Disponible en varios colores.',p:0,cat:'Fidget toys',img:'img/fotos/estrella.webp',bg:'#ece6fb'},
+ {id:'cubo',n:'Cubo fidget articulado',d:'Cubo con bisagras y 3 texturas para no soltarlo.',p:0,cat:'Fidget toys',img:'img/fotos/cubo.webp',bg:'#eef0f2'},
+ {id:'spinner',n:'Spinner de engranajes',d:'Engranajes planetarios que giran en un dedo.',p:0,cat:'Fidget toys',img:'img/fotos/spinner.webp',bg:'#eef0f2',plates:6},
+ {id:'dragon',n:'Dragón articulado',d:'Dragón de cristal que se mueve y se enrosca. Favorito de grandes y chicos.',p:0,cat:'Decoración',img:'img/fotos/dragon.webp',bg:'#e3f0fb'},
+ {id:'llavero-f1',n:'Llavero Fórmula 1',d:'Llavero liviano para fanáticos del automovilismo.',p:0,cat:'Fórmula 1',img:'img/fotos/llavero-f1.webp',bg:'#ffe3e8'},
+ {id:'logo-f1',n:'Logo F1 decorativo',d:'Logo con base para escritorio o repisa, en dos colores.',p:0,cat:'Fórmula 1',img:'img/fotos/logo-f1.webp',bg:'#ffe3e8',plates:3},
+ {id:'calendario',n:'Calendario F1 2027',d:'Las 24 carreras de la temporada 2027 con sus fechas.',p:0,cat:'Fórmula 1',img:'img/fotos/calendario.webp',bg:'#ffe3e8'},
+ {id:'soporte-ps5',n:'Soporte mando PS5',d:'Base para dejar el control DualSense ordenado en el escritorio.',p:0,cat:'Gamer y escritorio',img:'img/fotos/soporte-ps5.webp',bg:'#eef0f2'},
+ {id:'soporte-celular',n:'Soporte para celular',d:'Minimalista, firme y estable para escritorio o velador.',p:0,cat:'Gamer y escritorio',img:'img/fotos/soporte-celular.webp',bg:'#eef0f2'},
  {id:'medida',n:'Imprime tu archivo',d:'Tú nos mandas el modelo (.STL o .3MF) y lo imprimimos. Repuestos, prototipos, figuras.',p:0,cat:'Tu archivo',pic:'custom',bg:'#fff1d6'}
 ];
 const $=id=>document.getElementById(id);
