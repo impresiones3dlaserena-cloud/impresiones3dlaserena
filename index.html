@@ -67,7 +67,7 @@ nav a:hover{opacity:1}
     <div class="facts">
       <div><strong>PLA y PETG</strong>materiales</div>
       <div><strong>4 colores</strong>en stock, más a pedido</div>
-      <div><strong>Retiro o envío</strong>en La Serena y Coquimbo</div>
+      <div><strong>Retiro</strong>en La Serena y Coquimbo</div>
     </div>
   </div>
   <svg viewBox="0 0 460 400" role="img" aria-label="Impresora 3D imprimiendo un barco">
@@ -209,8 +209,8 @@ textarea{min-height:90px;resize:vertical}
         <label class="full">Producto<select id="o-prod"></select></label>
         <label>Color<select id="o-color" name="Color"></select></label>
         <label>Cantidad<input id="o-qty" name="Cantidad" type="number" min="1" value="1" inputmode="numeric"></label>
-        <label class="full">Entrega<select id="o-deliv" name="Entrega"><option>Retiro en el taller</option><option>Envío La Serena</option><option>Envío Coquimbo</option></select></label>
-        <p class="full note" style="margin:0;font-size:15px">La fecha de entrega te la confirmamos nosotros al aceptar el pedido, según los trabajos que tengamos en cola.</p>
+        <label class="full">Punto de retiro<select id="o-deliv" name="Entrega"><option>Retiro en La Serena</option><option>Retiro en Coquimbo</option></select></label>
+        <p class="full note" style="margin:0;font-size:15px">La fecha y el lugar exacto de retiro te los confirmamos al aceptar el pedido. Por ahora no hacemos envíos.</p>
         <label class="full" id="o-linkrow" hidden>Link del modelo<input id="o-link" name="Link_modelo" type="url" placeholder="Printables, MakerWorld, Thingiverse o Google Drive"></label>
         <p class="full note" id="o-filenote" hidden style="margin:0;font-size:15px">¿Tienes el archivo en tu computador? Pon el link si lo tienes en la nube, o mándanos el .STL o .3MF por WhatsApp o respondiendo nuestro correo de confirmación.</p>
         <label class="full">Detalles<textarea id="o-notes" name="Detalles" placeholder="Tamaño, cantidad de piezas, uso que le darás..."></textarea></label>
@@ -381,7 +381,7 @@ function msg(){
 
  if(it.id==='medida'&&$('o-link').value.trim())L.push('Modelo: '+$('o-link').value.trim());
  L.push(pay().txt);
- L.push('Entrega: '+$('o-deliv').value);
+ L.push('Retiro: '+$('o-deliv').value);
  if($('o-notes').value.trim())L.push('Detalles: '+$('o-notes').value.trim());
  L.push('','Nombre: '+($('o-name').value.trim()||'—'));
  if($('o-phone').value.trim())L.push('Teléfono: '+$('o-phone').value.trim());
