@@ -159,6 +159,8 @@ nav a:hover{opacity:1}
 
 <style>
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.robot{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}.robot input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+#o-send.pulse{color:#1f8a4c;font-weight:700}
 .tel{display:flex;align-items:center;gap:8px}.tel b{font-weight:600;color:var(--ink);opacity:.7}
 input,select,textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:80px;resize:vertical}
@@ -218,6 +220,7 @@ textarea{min-height:80px;resize:vertical}
         <label>Correo (opcional)<input id="o-mail" name="email" type="email" autocomplete="email"></label>
         <label>Comentarios (opcional)<textarea id="o-notes" name="Detalles" placeholder="Algo que debamos saber"></textarea></label>
         <p class="note" style="margin:0;font-size:15px">Retiro en La Serena: te confirmaremos lugar, día y hora. El pago se realiza por transferencia antes de comenzar la impresión.</p>
+        <label class="robot"><input type="checkbox" id="o-robot"> No soy un robot</label>
         <p class="err" id="o-err" role="alert"></p>
         <button class="btn" id="o-mailbtn" type="submit" style="width:100%">Enviar pedido</button>
         <p class="wa">¿Prefieres WhatsApp? <a id="o-send" href="#" target="_blank" rel="noopener">Envíalo por WhatsApp</a></p>
@@ -380,6 +383,7 @@ $('o-phone').addEventListener('input',()=>{const d=phd();$('o-phone').value=[d.s
 function check(){
  if(!$('o-name').value.trim()){$('o-err').textContent='Escribe tu nombre para enviar el pedido.';$('o-name').focus();return false}
  if(!/^9\d{8}$/.test(phd())){$('o-err').textContent='Escribe tu celular de 9 dígitos, por ejemplo 9 1234 5678.';$('o-phone').focus();return false}
+ if(!$('o-robot').checked){$('o-err').textContent='Marca la casilla "No soy un robot" para enviar el pedido.';$('o-robot').focus();return false}
  $('o-err').textContent='';return true;
 }
 $('o-send').addEventListener('click',e=>{if(!check())e.preventDefault()});
@@ -392,7 +396,15 @@ $('f').addEventListener('submit',e=>{
  $('h-quote').value=it.p?clp(it.p*q):'a confirmar';
  $('h-subject').value='Nuevo pedido web: '+it.n+' x'+q+' - '+$('o-name').value.trim();
  $('h-next').value=location.href.split('#')[0]+'#gracias';
- if(window.top!==window){e.preventDefault();$('o-err').textContent='Vista previa: el envío al correo funcionará cuando la página esté publicada en internet.'}
+ e.preventDefault();
+ if(window.top!==window){$('o-err').textContent='Vista previa: el envío al correo funcionará cuando la página esté publicada en internet.';return}
+ const btn=$('o-mailbtn'),txt=btn.textContent;btn.disabled=true;btn.textContent='Enviando…';
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+ fetch($('f').action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData($('f')),headers:{Accept:'application/json'},signal:ac.signal})
+  .then(r=>r.ok?r.json():Promise.reject(r.status))
+  .then(j=>{if(String(j.success)!=='true')throw 0;['o-name','o-phone','o-mail','o-notes'].forEach(id=>$(id).value='');$('o-robot').checked=false;upd();$('gracias').hidden=false;$('pedido').scrollIntoView({behavior:'smooth'})})
+  .catch(()=>{$('o-err').innerHTML='No pudimos enviar tu pedido por correo en este momento. <b>Envíalo por WhatsApp</b> con el botón de abajo: el mensaje ya va listo con tu pedido.';$('o-send').classList.add('pulse')})
+  .finally(()=>{clearTimeout(to);btn.disabled=false;btn.textContent=txt});
 });
 const waTxt='+'+WA.replace(/^(\d{2})(\d)(\d{4})(\d{4})$/,'$1 $2 $3 $4');
 $('f-wa').textContent='WhatsApp '+waTxt;
