@@ -119,6 +119,11 @@ nav a:hover{opacity:1}
 .item .pic{aspect-ratio:4/3;display:grid;place-items:center}
 .item .pic svg{width:62%;height:auto}
 .item .pic img{width:100%;height:100%;object-fit:cover}
+.item .pic{position:relative}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots button{width:44px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:'';width:10px;height:10px;border-radius:50%;background:#fff;opacity:.6;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.dots button[aria-pressed=true]::after{opacity:1}
 .tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--bg);border-radius:999px;padding:2px 10px}
 .item div.b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .item h3{font-size:20px;margin:0}
@@ -306,7 +311,7 @@ const ITEMS=[
  {id:'dragon',n:'Dragón articulado',d:'Dragón de cristal que se mueve y se enrosca. Favorito de grandes y chicos.',p:8000,cat:'Decoración',img:'img/fotos/dragon.webp',bg:'#e3f0fb'},
  {id:'llavero-f1',n:'Llavero Fórmula 1',d:'Llavero liviano para fanáticos del automovilismo.',p:2500,cat:'Fórmula 1',img:'img/fotos/llavero-f1.webp',bg:'#ffe3e8'},
  {id:'logo-f1',n:'Logo F1 decorativo',d:'Logo con base para escritorio o repisa, en dos colores.',p:7000,cat:'Fórmula 1',img:'img/fotos/logo-f1.webp',bg:'#ffe3e8',plates:3},
- {id:'neumatico',n:'Portalápices neumático F1',d:'Portalápices con forma de neumático de F1. Elige el compuesto: rojo blando, amarillo medio, blanco duro, verde intermedio o azul lluvia.',p:7000,cat:'Fórmula 1',pic:'tyre',bg:'#ffe3e8'},
+ {id:'neumatico',n:'Portalápices neumático F1',d:'Portalápices con forma de neumático de F1. Elige el compuesto: rojo blando, amarillo medio, blanco duro, verde intermedio o azul lluvia.',p:7000,cat:'Fórmula 1',img:'img/fotos/neumatico-2.webp',imgs:['img/fotos/neumatico-2.webp','img/fotos/neumatico-1.webp'],colors:['Rojo (blando)','Amarillo (medio)','Blanco (duro)','Verde (intermedio)','Azul (lluvia)'],bg:'#eceae6'},
  {id:'calendario',n:'Calendario F1 2027',d:'Las 24 carreras de la temporada 2027 con sus fechas.',p:15000,cat:'Fórmula 1',img:'img/fotos/calendario.webp',bg:'#ffe3e8'},
  {id:'soporte-ps5',n:'Soporte mando PS5',d:'Base para dejar el control DualSense ordenado en el escritorio.',p:8000,cat:'Gamer y escritorio',img:'img/fotos/soporte-ps5.webp',bg:'#eef0f2'},
  {id:'soporte-celular',n:'Soporte para celular',d:'Minimalista, firme y estable para escritorio o velador.',p:7000,cat:'Gamer y escritorio',img:'img/fotos/soporte-celular.webp',bg:'#eef0f2'},
@@ -326,13 +331,13 @@ let curCat='Todo';
 function drawCat(){
  $('filters').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===curCat}">${esc(c)}</button>`).join('');
  $('cat').innerHTML=ITEMS.filter(i=>curCat==='Todo'||i.cat===curCat).map(i=>`
-  <article class="item"><div class="pic" style="background:${i.bg}">${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:svg[i.pic]}</div>
+  <article class="item"><div class="pic" style="background:${i.bg}">${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:svg[i.pic]}${i.imgs?`<div class="dots">${i.imgs.map((s,k)=>`<button type="button" aria-label="Foto ${k+1}" data-img="${s}" aria-pressed="${k===0}"></button>`).join('')}</div>`:''}</div>
   <div class="b">${i.plates?`<span class="tag">${i.plates} placas</span>`:''}<h3>${esc(i.n)}</h3><p>${esc(i.d)}</p>
   <div class="row"><span class="price">${i.p?clp(i.p):(i.id==='medida'?'A cotizar':'Consultar')}</span>
   <button class="btn" type="button" data-pick="${i.id}">Pedir</button></div></div></article>`).join('');
 }
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curCat=b.dataset.c;drawCat()});
-$('cat').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;$('o-prod').value=b.dataset.pick;quoted=null;upd();$('pedido').scrollIntoView()});
+$('cat').addEventListener('click',e=>{const d=e.target.closest('[data-img]');if(d){const pic=d.closest('.pic');pic.querySelector('img').src=d.dataset.img;pic.querySelectorAll('[data-img]').forEach(x=>x.setAttribute('aria-pressed',x===d));return}const b=e.target.closest('[data-pick]');if(!b)return;$('o-prod').value=b.dataset.pick;quoted=null;setColors();upd();$('pedido').scrollIntoView()});
 drawCat();
 
 // Cotizador
@@ -358,14 +363,16 @@ function drawQ(){
 ['q-mat','q-g','q-h','q-qty'].forEach(id=>$(id).addEventListener('input',drawQ));
 $('q-use').addEventListener('click',()=>{
  const r=calc();quoted=r;
- $('o-prod').value='medida';$('o-qty').value=r.q;
+ $('o-prod').value='medida';$('o-qty').value=r.q;setColors();
  upd();$('pedido').scrollIntoView();
 });
 drawQ();
 
 // Pedido
 $('o-prod').innerHTML=ITEMS.map(i=>`<option value="${i.id}">${esc(i.n)}${i.p?' · '+clp(i.p):''}</option>`).join('');
-$('o-color').innerHTML=COLORS.map(c=>`<option>${esc(c)}</option>`).join('');
+function setColors(){const it=ITEMS.find(i=>i.id===$('o-prod').value);const cs=(it&&it.colors)||COLORS;const cur=$('o-color').value;$('o-color').innerHTML=cs.map(c=>`<option>${esc(c)}</option>`).join('');if(cs.includes(cur))$('o-color').value=cur}
+setColors();
+$('o-prod').addEventListener('change',()=>{setColors();upd()});
 const fmtDate=v=>{if(!v)return'';const[y,m,d]=v.split('-');return `${d}-${m}-${y}`};
 function pay(){
  const it=ITEMS.find(i=>i.id===$('o-prod').value)||ITEMS[0];
