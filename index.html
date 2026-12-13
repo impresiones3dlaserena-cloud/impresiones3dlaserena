@@ -399,11 +399,11 @@ $('f').addEventListener('submit',e=>{
  e.preventDefault();
  if(window.top!==window){$('o-err').textContent='Vista previa: el envío al correo funcionará cuando la página esté publicada en internet.';return}
  const btn=$('o-mailbtn'),txt=btn.textContent;btn.disabled=true;btn.textContent='Enviando…';
- const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
  fetch($('f').action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData($('f')),headers:{Accept:'application/json'},signal:ac.signal})
   .then(r=>r.ok?r.json():Promise.reject(r.status))
   .then(j=>{if(String(j.success)!=='true')throw 0;['o-name','o-phone','o-mail','o-notes'].forEach(id=>$(id).value='');$('o-robot').checked=false;upd();$('gracias').hidden=false;$('pedido').scrollIntoView({behavior:'smooth'})})
-  .catch(()=>{$('o-err').innerHTML='No pudimos enviar tu pedido por correo en este momento. <b>Envíalo por WhatsApp</b> con el botón de abajo: el mensaje ya va listo con tu pedido.';$('o-send').classList.add('pulse')})
+  .catch(()=>{$('o-err').innerHTML='Nuestro correo está tardando en responder y no pudimos confirmar tu pedido. Para asegurarte, <b>envíalo por WhatsApp</b> con el botón de abajo: el mensaje ya va listo con tu pedido.';$('o-send').classList.add('pulse')})
   .finally(()=>{clearTimeout(to);btn.disabled=false;btn.textContent=txt});
 });
 const waTxt='+'+WA.replace(/^(\d{2})(\d)(\d{4})(\d{4})$/,'$1 $2 $3 $4');
