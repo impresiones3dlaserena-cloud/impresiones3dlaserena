@@ -149,6 +149,7 @@ nav a:hover{opacity:1}
 
 <style>
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.tel{display:flex;align-items:center;gap:8px}.tel b{font-weight:600;color:var(--ink);opacity:.7}
 input,select,textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:80px;resize:vertical}
 .order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -203,10 +204,10 @@ textarea{min-height:80px;resize:vertical}
       <div class="box">
         <h3><span>2</span>Tus datos</h3>
         <label>Nombre<input id="o-name" name="Nombre" autocomplete="name" placeholder="Ej: Camila Rojas"></label>
-        <label>Teléfono / WhatsApp<input id="o-phone" name="Telefono" type="tel" autocomplete="tel" placeholder="+56 9 ..."></label>
+        <label>Teléfono / WhatsApp<span class="tel"><b>+56</b><input id="o-phone" name="Telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="9 1234 5678"></span></label>
         <label>Correo (opcional)<input id="o-mail" name="email" type="email" autocomplete="email"></label>
         <label>Comentarios (opcional)<textarea id="o-notes" name="Detalles" placeholder="Algo que debamos saber"></textarea></label>
-        <p class="note" style="margin:0;font-size:15px">Retiro en La Serena: te confirmamos lugar, día y hora. Se paga el 100% por transferencia antes de imprimir.</p>
+        <p class="note" style="margin:0;font-size:15px">Retiro en La Serena: te confirmaremos lugar, día y hora. El pago se realiza por transferencia antes de comenzar la impresión.</p>
         <p class="err" id="o-err" role="alert"></p>
         <button class="btn" id="o-mailbtn" type="submit" style="width:100%">Enviar pedido</button>
         <p class="wa">¿Prefieres WhatsApp? <a id="o-send" href="#" target="_blank" rel="noopener">Envíalo por WhatsApp</a></p>
@@ -236,12 +237,12 @@ textarea{min-height:80px;resize:vertical}
   <div class="wrap">
     <h2>Cómo pagar</h2>
     <div class="steps">
-      <div><strong>Pides</strong><p>Envías tu pedido por WhatsApp desde esta página.</p></div>
+      <div><strong>Pides</strong><p>Envías tu pedido desde el formulario de esta página.</p></div>
       <div><strong>Confirmamos</strong><p>Te respondemos con el precio final y la fecha de entrega según nuestra cola de trabajo.</p></div>
       <div><strong>Transfieres</strong><p>Pagas por transferencia y mandas el comprobante. Con el pago recibido empezamos a imprimir.</p></div>
     </div>
     <div class="rule">
-      <div><strong>100%</strong><span>Los productos se pagan completos antes de imprimir.</span></div>
+      <div><strong>Pago anticipado</strong><span>El pedido se paga en su totalidad por transferencia antes de comenzar la impresión.</span></div>
     </div>
     <div class="bank" id="bankbox" hidden>
       <dl id="bank"></dl>
@@ -344,7 +345,7 @@ $('o-sw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!
 $('q-minus').addEventListener('click',()=>{$('o-qty').value=Math.max(1,qn()-1);upd()});
 $('q-plus').addEventListener('click',()=>{$('o-qty').value=qn()+1;upd()});
 $('o-prod').addEventListener('change',()=>{setColors();upd()});
-function pay(){const it=cur();return {txt:it.p?'Pago 100% antes de imprimir: '+clp(it.p*qn()):'Pago 100% del precio que te confirmemos, antes de imprimir'}}
+function pay(){const it=cur();return {txt:it.p?'Pago por transferencia antes de imprimir: '+clp(it.p*qn()):'Pago del precio que te confirmemos, antes de imprimir'}}
 function msg(){
  const it=cur(),q=qn();
  const L=['Hola! Quiero hacer un pedido 🖨️','','Producto: '+it.n,'Color: '+$('o-color').value,'Cantidad: '+q];
@@ -352,7 +353,7 @@ function msg(){
  L.push('Retiro en La Serena');
  if($('o-notes').value.trim())L.push('Comentarios: '+$('o-notes').value.trim());
  L.push('','Nombre: '+($('o-name').value.trim()||'—'));
- if($('o-phone').value.trim())L.push('Teléfono: '+$('o-phone').value.trim());
+ if($('o-phone').value.trim())L.push('Teléfono: +56 '+$('o-phone').value.trim());
  if($('o-mail').value.trim())L.push('Correo: '+$('o-mail').value.trim());
  return L.join('\n');
 }
@@ -362,9 +363,10 @@ function upd(){
  $('o-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
 }
 ['o-name','o-phone','o-mail','o-qty','o-notes'].forEach(id=>$(id).addEventListener('input',upd));
+$('o-phone').addEventListener('input',()=>{let d=$('o-phone').value.replace(/\D/g,'');if(d.length>9&&d.startsWith('56'))d=d.slice(2);d=d.slice(0,9);$('o-phone').value=[d.slice(0,1),d.slice(1,5),d.slice(5)].filter(Boolean).join(' ');upd()});
 function check(){
  if(!$('o-name').value.trim()){$('o-err').textContent='Escribe tu nombre para enviar el pedido.';$('o-name').focus();return false}
- if(!$('o-phone').value.trim()&&!$('o-mail').value.trim()){$('o-err').textContent='Déjanos un teléfono o correo para confirmarte el pedido.';$('o-phone').focus();return false}
+ if(!/^9\d{8}$/.test($('o-phone').value.replace(/\D/g,''))){$('o-err').textContent='Escribe tu celular de 9 dígitos, por ejemplo 9 1234 5678.';$('o-phone').focus();return false}
  $('o-err').textContent='';return true;
 }
 $('o-send').addEventListener('click',e=>{if(!check())e.preventDefault()});
@@ -373,6 +375,7 @@ $('f').addEventListener('submit',e=>{
  const it=cur(),q=qn();
  $('o-qty').value=q;
  $('h-prod').value=it.n;
+ $('o-phone').value='+56 '+$('o-phone').value.trim();
  $('h-quote').value=it.p?clp(it.p*q):'a confirmar';
  $('h-subject').value='Nuevo pedido web: '+it.n+' x'+q+' - '+$('o-name').value.trim();
  $('h-next').value=location.href.split('#')[0]+'#gracias';
