@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://impresiones3dlaserena-cloud.github.io/impresiones3dlaserena/sitemap.xml
