@@ -42,6 +42,7 @@ nav a:hover{opacity:1}
   <a href="https://www.instagram.com/impresiones_3d_laserena/" target="_blank" rel="noopener" class="hide" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a>
   <a href="#pedido" class="btn" style="min-height:40px">Hacer pedido</a>
 </nav>
+<div style="background:#1f7a46;color:#fff;text-align:center;padding:10px max(5vw,16px);font-weight:600;font-size:15px">Pedidos para Navidad hasta el 23 de diciembre · <a href="#catalogo" id="xmas-link" style="color:#fff">ver productos navideños</a></div>
 
 <style>
 .hero{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -65,8 +66,8 @@ nav a:hover{opacity:1}
       <a class="btn alt" href="#pedido">Hacer pedido</a>
     </div>
     <div class="facts">
-      <div><strong>PLA y PETG</strong>materiales</div>
-      <div><strong>4 colores</strong>en stock, más a pedido</div>
+      <div><strong>PLA</strong>de buena calidad</div>
+      <div><strong>Varios colores</strong>a elección</div>
       <div><strong>Retiro</strong>en La Serena</div>
     </div>
   </div>
@@ -283,6 +284,9 @@ const svg={
  custom:`<svg viewBox="0 0 100 80"><path d="M50 10l30 16v30L50 72 20 56V26z" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"/><path d="M20 26l30 16 30-16M50 42v30" stroke="${C.ink}" stroke-width="4" fill="none"/><circle cx="78" cy="16" r="10" fill="${C.red}"/><path d="M78 11v10M73 16h10" stroke="#fff" stroke-width="3"/></svg>`
 };
 const ITEMS=[
+ {id:'esfera',n:'Esfera navideña en espiral',d:'Esfera calada para el árbol que proyecta sombras con la luz. Liviana y en el color que elijas. Diseño de Bedan Designs.',p:5000,cat:'Navidad',img:'img/fotos/esfera.webp',bg:'#e3f3e6'},
+ {id:'adorno-nombre',n:'Adorno navideño con nombre',d:'Adorno calado de 9,5 cm con el nombre que quieras y varios diseños navideños. Escribe el nombre en Comentarios al hacer el pedido.',p:3500,cat:'Navidad',img:'img/fotos/adorno-nombre.webp',bg:'#ffe3e8'},
+ {id:'arbol',n:'Árbol de Navidad 20 cm',d:'Árbol minimalista impreso en espiral. Queda muy lindo con una luz LED adentro (no incluida). Diseño y foto: LangHjornArt (CC BY-SA).',p:5000,cat:'Navidad',img:'img/fotos/arbol.webp',bg:'#e3f3e6'},
  {id:'cono',n:'Cono fidget en espiral',d:'Se gira y se transforma en las manos. Pack de 2 conos, salen listos de la impresora.',p:5500,cat:'Fidget toys',img:'img/fotos/cono.webp',bg:'#fde7f3'},
  {id:'estrella',n:'Estrella fidget',d:'Estrella de 10 puntas con efecto en espiral. Disponible en varios colores.',p:7000,cat:'Fidget toys',img:'img/fotos/estrella.webp',bg:'#ece6fb'},
  {id:'cubo',n:'Cubo fidget articulado',d:'Cubo con bisagras y 3 texturas para no soltarlo.',p:5000,cat:'Fidget toys',img:'img/fotos/cubo.webp',bg:'#eef0f2'},
@@ -297,10 +301,7 @@ const ITEMS=[
  {id:'soporte-monitor',n:'Soporte de celular para monitor',d:'Se engancha bajo el monitor y sostiene el celular en vertical u horizontal, con espacio para el cable de carga.',p:8000,cat:'Gamer y escritorio',img:'img/fotos/soporte-monitor.webp',bg:'#eef0f2'},
  {id:'organizador',n:'Organizador de escritorio',d:'Portalápices, soporte para celular y dos bandejas en una sola pieza con textura acanalada.',p:28000,cat:'Gamer y escritorio',img:'img/fotos/organizador.webp',bg:'#e7efe4'},
  {id:'basurero',n:'Basurero de escritorio con tapa',d:'Basurero compacto con tapa y textura acanalada, para escritorio, baño o velador. Se imprime en 3 piezas.',p:23000,cat:'Hogar',img:'img/fotos/basurero.webp',bg:'#eceae6',plates:3},
- {id:'virgen',n:'Virgen María',d:'Figura decorativa de la Virgen María, de unos 17 cm. Ideal para regalo, repisa o rincón de oración. Se recomienda en blanco.',p:15000,cat:'Decoración',img:'img/fotos/virgen.webp',bg:'#eceae6'},
- {id:'esfera',n:'Esfera navideña en espiral',d:'Esfera calada para el árbol que proyecta sombras con la luz. Liviana y en el color que elijas. Diseño de Bedan Designs.',p:5000,cat:'Navidad',img:'img/fotos/esfera.webp',bg:'#e3f3e6'},
- {id:'adorno-nombre',n:'Adorno navideño con nombre',d:'Adorno calado de 9,5 cm con el nombre que quieras y varios diseños navideños. Escribe el nombre en Comentarios al hacer el pedido.',p:3500,cat:'Navidad',img:'img/fotos/adorno-nombre.webp',bg:'#ffe3e8'},
- {id:'arbol',n:'Árbol de Navidad 20 cm',d:'Árbol minimalista impreso en espiral. Queda muy lindo con una luz LED adentro (no incluida). Diseño y foto: LangHjornArt (CC BY-SA).',p:5000,cat:'Navidad',img:'img/fotos/arbol.webp',bg:'#e3f3e6'}
+ {id:'virgen',n:'Virgen María',d:'Figura decorativa de la Virgen María, de unos 17 cm. Ideal para regalo, repisa o rincón de oración. Se recomienda en blanco.',p:15000,cat:'Decoración',img:'img/fotos/virgen.webp',bg:'#eceae6'}
 ];
 const $=id=>document.getElementById(id);
 const clp=n=>'$'+Math.round(n).toLocaleString('es-CL');
@@ -320,6 +321,7 @@ function drawCat(){
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curCat=b.dataset.c;drawCat()});
 $('cat').addEventListener('click',e=>{const d=e.target.closest('[data-img]');if(d){const pic=d.closest('.pic');pic.querySelector('img').src=d.dataset.img;pic.querySelectorAll('[data-img]').forEach(x=>x.setAttribute('aria-pressed',x===d));return}const b=e.target.closest('[data-pick]');if(!b)return;$('o-prod').value=b.dataset.pick;setColors();upd();$('pedido').scrollIntoView()});
 drawCat();
+$('xmas-link').addEventListener('click',()=>{curCat='Navidad';drawCat()});
 
 // Pedido
 const HEX={'Negro':'#1b1b1b','Blanco':'#f4f4f2','Rojo':'#e4002b','Gris':'#9a9ca1','Otro (a pedido)':'conic-gradient(#e4002b,#f2c230,#3fa35b,#5b8fd1,#7b5cd6,#e4002b)','Rojo (blando)':'#e4002b','Amarillo (medio)':'#f2c230','Blanco (duro)':'#f4f4f2','Verde (intermedio)':'#3fa35b','Azul (lluvia)':'#2f7fe0'};
