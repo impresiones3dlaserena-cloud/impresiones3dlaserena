@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Impresiones 3D La Serena</title>
-<meta name="claude:search" content="Sitio web de un taller de impresión 3D: catálogo de piezas e impresión del archivo del cliente con dibujos, cotizador de precio por gramos y horas, formulario de pedido que llega por correo o WhatsApp y sección de pago por transferencia (100% catálogo, 50% anticipo a medida) con botón para copiar los datos. Estilo oscuro tipo taller con una impresora 3D ilustrada imprimiendo un barco y acentos rojo filamento. Parecido a una tienda en línea pequeña o landing page de emprendimiento.">
+<meta name="claude:search" content="Sitio web de un taller de impresión 3D: catálogo de productos con fotos, formulario de pedido que llega por correo o WhatsApp y sección de pago por transferencia (100% catálogo, 50% anticipo a medida) con botón para copiar los datos. Estilo oscuro tipo taller con una impresora 3D ilustrada imprimiendo un barco y acentos rojo filamento. Parecido a una tienda en línea pequeña o landing page de emprendimiento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,6 @@ nav a:hover{opacity:1}
 <nav>
   <b><i></i>Impresiones 3D La Serena</b>
   <a href="#catalogo">Catálogo</a>
-  <a href="#cotizar" class="hide">Cotizar</a>
   <a href="#pago" class="hide">Pago</a>
   <a href="https://www.instagram.com/impresiones_3d_laserena/" target="_blank" rel="noopener" class="hide" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a>
   <a href="#pedido" class="btn" style="min-height:40px">Hacer pedido</a>
@@ -60,10 +59,10 @@ nav a:hover{opacity:1}
 <header class="band hero">
   <div>
     <h1>Lo imaginas, lo imprimimos en La Serena</h1>
-    <p>Productos listos del catálogo o impresión de tu propio archivo: repuestos, figuras y maquetas. Cotiza en segundos y haz tu pedido en línea.</p>
+    <p>Fidget toys, decoración, Fórmula 1 y accesorios de escritorio impresos en 3D. Elige tu producto y color, y haz tu pedido en línea.</p>
     <div class="cta">
       <a class="btn" href="#catalogo">Ver catálogo</a>
-      <a class="btn alt" href="#cotizar">Cotizar mi pieza</a>
+      <a class="btn alt" href="#pedido">Hacer pedido</a>
     </div>
     <div class="facts">
       <div><strong>PLA y PETG</strong>materiales</div>
@@ -138,51 +137,14 @@ nav a:hover{opacity:1}
 <section class="band" id="catalogo">
   <div class="wrap">
     <h2>Catálogo</h2>
-    <p style="color:var(--mut);max-width:44em;margin:0 0 18px">Impresos en PLA. Precios por unidad. El color se elige al pedir. ¿No está lo que buscas? Mándanos tu archivo .STL o .3MF y lo imprimimos. No hacemos diseños a pedido.</p>
+    <p style="color:var(--mut);max-width:44em;margin:0 0 18px">Impresos en PLA. Precios por unidad. El color se elige al pedir.</p>
     <div class="chips" id="filters"></div>
     <div class="cat" id="cat"></div>
     <p class="note" style="margin-top:14px">Imágenes de referencia del modelo; el color final lo eliges al pedir. Productos impresos con autorización de sus diseñadores.</p>
   </div>
 </section>
 
-<style>
-.quote{background:var(--red);color:#fff}
-.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.quote p{color:#ffe1e6}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
-input,select,textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
-textarea{min-height:90px;resize:vertical}
-.quote input,.quote select{border-color:transparent}
-.total{background:var(--deep);border-radius:18px;padding:22px;color:#fff}
-.total .big{font-family:Archivo,sans-serif;font-stretch:112%;font-size:clamp(40px,6vw,58px);line-height:1}
-.total ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
-.total li{display:flex;justify-content:space-between;gap:10px;color:#c9cad0;font-size:15px}
-.total li span:last-child{color:#fff;font-weight:600}
-@media(max-width:760px){.qgrid{grid-template-columns:1fr}}
-@media(max-width:420px){.fields{grid-template-columns:1fr}}
-</style>
-<section class="band quote" id="cotizar">
-  <div class="wrap qgrid">
-    <div>
-      <h2>Cotiza tu pieza</h2>
-      <p>Para imprimir tu archivo: si lo abres en Bambu Studio u otro laminador, te dice cuántos gramos y horas toma. Si no, déjalo aproximado y te confirmamos el precio final.</p>
-      <div class="fields">
-        <label>Material<select id="q-mat"></select></label>
-        <label>Cantidad<input id="q-qty" type="number" min="1" value="1" inputmode="numeric"></label>
-        <label>Peso (gramos)<input id="q-g" type="number" min="1" value="40" inputmode="decimal"></label>
-        <label>Tiempo (horas)<input id="q-h" type="number" min="0" step="0.5" value="2" inputmode="decimal"></label>
-      </div>
-    </div>
-    <div class="total" aria-live="polite">
-      <div style="color:#a3a5ab;font-size:15px">Precio estimado</div>
-      <div class="big" id="q-total"></div>
-      <ul id="q-break"></ul>
-      <button class="btn" id="q-use" type="button" style="width:100%">Pedir con este precio</button>
-      <p class="note" style="color:#a3a5ab;margin:12px 0 0">Precio referencial: te confirmamos el valor final al revisar tu archivo. Los materiales "a pedido" se encargan especialmente y suman unos días al plazo.</p>
-    </div>
-  </div>
-</section>
+
 
 <style>
 .order{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px)}
@@ -206,7 +168,7 @@ textarea{min-height:90px;resize:vertical}
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" id="h-next" value="">
         <input type="hidden" name="Producto" id="h-prod">
-        <input type="hidden" name="Cotizacion" id="h-quote">
+        <input type="hidden" name="Precio" id="h-quote">
         <input type="hidden" name="Pago" id="h-pay">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <label>Tu nombre<input id="o-name" name="Nombre" autocomplete="name" placeholder="Ej: Camila Rojas"></label>
@@ -261,8 +223,7 @@ textarea{min-height:90px;resize:vertical}
       <div><strong>Transfieres</strong><p>Pagas por transferencia y mandas el comprobante. Con el pago recibido empezamos a imprimir.</p></div>
     </div>
     <div class="rule">
-      <div><strong>100%</strong><span>Productos del catálogo: se pagan completos antes de imprimir.</span></div>
-      <div><strong>50%</strong><span>Impresión de tu archivo: anticipo del 50% para empezar, el resto al entregar.</span></div>
+      <div><strong>100%</strong><span>Los productos se pagan completos antes de imprimir.</span></div>
     </div>
     <div class="bank" id="bankbox" hidden>
       <dl id="bank"></dl>
@@ -318,8 +279,7 @@ const ITEMS=[
  {id:'soporte-monitor',n:'Soporte de celular para monitor',d:'Se engancha bajo el monitor y sostiene el celular en vertical u horizontal, con espacio para el cable de carga.',p:8000,cat:'Gamer y escritorio',img:'img/fotos/soporte-monitor.webp',bg:'#eef0f2'},
  {id:'organizador',n:'Organizador de escritorio',d:'Portalápices, soporte para celular y dos bandejas en una sola pieza con textura acanalada.',p:28000,cat:'Gamer y escritorio',img:'img/fotos/organizador.webp',bg:'#e7efe4'},
  {id:'basurero',n:'Basurero de escritorio con tapa',d:'Basurero compacto con tapa y textura acanalada, para escritorio, baño o velador. Se imprime en 3 piezas.',p:23000,cat:'Hogar',img:'img/fotos/basurero.webp',bg:'#eceae6',plates:3},
- {id:'arbol',n:'Árbol de Navidad 20 cm',d:'Árbol minimalista impreso en espiral. Queda muy lindo con una luz LED adentro (no incluida). Diseño y foto: LangHjornArt (CC BY-SA).',p:5000,cat:'Navidad',img:'img/fotos/arbol.webp',bg:'#e3f3e6'},
- {id:'medida',n:'Imprime tu archivo',d:'Tú nos mandas el modelo (.STL o .3MF) y lo imprimimos. Repuestos, prototipos, figuras.',p:0,cat:'Tu archivo',pic:'custom',bg:'#fff1d6'}
+ {id:'arbol',n:'Árbol de Navidad 20 cm',d:'Árbol minimalista impreso en espiral. Queda muy lindo con una luz LED adentro (no incluida). Diseño y foto: LangHjornArt (CC BY-SA).',p:5000,cat:'Navidad',img:'img/fotos/arbol.webp',bg:'#e3f3e6'}
 ];
 const $=id=>document.getElementById(id);
 const clp=n=>'$'+Math.round(n).toLocaleString('es-CL');
@@ -340,33 +300,7 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('cat').addEventListener('click',e=>{const d=e.target.closest('[data-img]');if(d){const pic=d.closest('.pic');pic.querySelector('img').src=d.dataset.img;pic.querySelectorAll('[data-img]').forEach(x=>x.setAttribute('aria-pressed',x===d));return}const b=e.target.closest('[data-pick]');if(!b)return;$('o-prod').value=b.dataset.pick;quoted=null;setColors();upd();$('pedido').scrollIntoView()});
 drawCat();
 
-// Cotizador
-$('q-mat').innerHTML=MATS.map((m,i)=>`<option value="${i}">${esc(m.n)} (${clp(m.g)}/g)${m.o?' · a pedido':''}</option>`).join('');
 let quoted=null;
-function calc(){
- const m=MATS[+$('q-mat').value]||MATS[0];
- const g=Math.max(0,+$('q-g').value||0),h=Math.max(0,+$('q-h').value||0),q=Math.max(1,Math.floor(+$('q-qty').value||1));
- const mat=g*m.g,time=h*RATE.hour,unit=RATE.base+mat+time;
- return {m,g,h,q,mat,time,unit,total:unit*q};
-}
-function drawQ(){
- const r=calc();
- $('q-total').textContent=clp(r.total);
- $('q-break').innerHTML=[
-  ['Material ('+r.g+' g de '+r.m.n+')',clp(r.mat)],
-  ['Tiempo de máquina ('+r.h+' h)',clp(r.time)],
-  ['Preparación',clp(RATE.base)],
-  ['Por unidad',clp(r.unit)],
-  ['Cantidad',r.q]
- ].map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
-}
-['q-mat','q-g','q-h','q-qty'].forEach(id=>$(id).addEventListener('input',drawQ));
-$('q-use').addEventListener('click',()=>{
- const r=calc();quoted=r;
- $('o-prod').value='medida';$('o-qty').value=r.q;setColors();
- upd();$('pedido').scrollIntoView();
-});
-drawQ();
 
 // Pedido
 $('o-prod').innerHTML=ITEMS.map(i=>`<option value="${i.id}">${esc(i.n)}${i.p?' · '+clp(i.p):''}</option>`).join('');
