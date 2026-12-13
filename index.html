@@ -214,7 +214,7 @@ textarea{min-height:80px;resize:vertical}
       <div class="box">
         <h3><span>2</span>Tus datos</h3>
         <label>Nombre<input id="o-name" name="Nombre" autocomplete="name" placeholder="Ej: Camila Rojas"></label>
-        <label>Teléfono / WhatsApp<span class="tel"><b>+56</b><input id="o-phone" name="Telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="9 1234 5678"></span></label>
+        <label>Teléfono / WhatsApp<span class="tel"><b>+56</b><input id="o-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="9 1234 5678"></span></label><input type="hidden" name="Telefono" id="h-phone">
         <label>Correo (opcional)<input id="o-mail" name="email" type="email" autocomplete="email"></label>
         <label>Comentarios (opcional)<textarea id="o-notes" name="Detalles" placeholder="Algo que debamos saber"></textarea></label>
         <p class="note" style="margin:0;font-size:15px">Retiro en La Serena: te confirmaremos lugar, día y hora. El pago se realiza por transferencia antes de comenzar la impresión.</p>
@@ -364,7 +364,7 @@ function msg(){
  L.push('Retiro en La Serena');
  if($('o-notes').value.trim())L.push('Comentarios: '+$('o-notes').value.trim());
  L.push('','Nombre: '+($('o-name').value.trim()||'—'));
- if($('o-phone').value.trim())L.push('Teléfono: +56 '+$('o-phone').value.trim());
+ if(phd())L.push('Teléfono: '+phf());
  if($('o-mail').value.trim())L.push('Correo: '+$('o-mail').value.trim());
  return L.join('\n');
 }
@@ -374,10 +374,12 @@ function upd(){
  $('o-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
 }
 ['o-name','o-phone','o-mail','o-qty','o-notes'].forEach(id=>$(id).addEventListener('input',upd));
-$('o-phone').addEventListener('input',()=>{let d=$('o-phone').value.replace(/\D/g,'');if(d.length>9&&d.startsWith('56'))d=d.slice(2);d=d.slice(0,9);$('o-phone').value=[d.slice(0,1),d.slice(1,5),d.slice(5)].filter(Boolean).join(' ');upd()});
+function phd(){let d=$('o-phone').value.replace(/\D/g,'');if(d.length>9&&d.startsWith('56'))d=d.slice(2);return d.slice(0,9)}
+function phf(){const d=phd();return '+56 '+[d.slice(0,1),d.slice(1,5),d.slice(5)].filter(Boolean).join(' ')}
+$('o-phone').addEventListener('input',()=>{const d=phd();$('o-phone').value=[d.slice(0,1),d.slice(1,5),d.slice(5)].filter(Boolean).join(' ');upd()});
 function check(){
  if(!$('o-name').value.trim()){$('o-err').textContent='Escribe tu nombre para enviar el pedido.';$('o-name').focus();return false}
- if(!/^9\d{8}$/.test($('o-phone').value.replace(/\D/g,''))){$('o-err').textContent='Escribe tu celular de 9 dígitos, por ejemplo 9 1234 5678.';$('o-phone').focus();return false}
+ if(!/^9\d{8}$/.test(phd())){$('o-err').textContent='Escribe tu celular de 9 dígitos, por ejemplo 9 1234 5678.';$('o-phone').focus();return false}
  $('o-err').textContent='';return true;
 }
 $('o-send').addEventListener('click',e=>{if(!check())e.preventDefault()});
@@ -386,7 +388,7 @@ $('f').addEventListener('submit',e=>{
  const it=cur(),q=qn();
  $('o-qty').value=q;
  $('h-prod').value=it.n;
- $('o-phone').value='+56 '+$('o-phone').value.trim();
+ $('h-phone').value=phf();
  $('h-quote').value=it.p?clp(it.p*q):'a confirmar';
  $('h-subject').value='Nuevo pedido web: '+it.n+' x'+q+' - '+$('o-name').value.trim();
  $('h-next').value=location.href.split('#')[0]+'#gracias';
