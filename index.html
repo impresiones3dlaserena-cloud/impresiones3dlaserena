@@ -147,53 +147,67 @@ nav a:hover{opacity:1}
 
 
 <style>
-.order{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px)}
-.order form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.order .full{grid-column:1/-1}
-.preview{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;align-self:start}
-.bubble{background:#d9fdd3;color:#111;border-radius:14px 14px 4px 14px;padding:12px 14px;white-space:pre-wrap;font-size:15px;margin:12px 0}
-.paybox{margin:0;background:var(--card);border:2px solid var(--red);border-radius:12px;padding:12px 14px;font-weight:600}
-.err{color:var(--red);font-weight:600;font-size:15px;min-height:1.4em;grid-column:1/-1;margin:0}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px}
+.box h3{font-size:20px;margin:0;display:flex;align-items:center;gap:10px}
+.box h3 span{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:15px;font-family:Inter,sans-serif}
+.sel{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.sel img,.sel .ph{width:96px;height:72px;border-radius:12px;object-fit:cover;background:var(--bg);display:grid;place-items:center}
+.sel .ph svg{width:70%}
+.sel b{display:block;font-size:17px}
+.sel em{font-style:normal;color:var(--mut);font-size:15px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatches button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:inherit;font:600 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.swatches button i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.swatches button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:700 20px Inter,sans-serif;cursor:pointer}
+.qty input{width:64px;text-align:center}
+.lbl{font-weight:600;font-size:15px;margin:0}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.sum strong{font-family:Archivo,sans-serif;font-stretch:112%;font-size:30px}
+.err{color:var(--red);font-weight:600;font-size:15px;margin:0;min-height:0}
+.err:empty{display:none}
+.wa{text-align:center;font-size:15px;margin:0}
+.wa a{color:var(--mut)}
 @media(max-width:760px){.order{grid-template-columns:1fr}}
-@media(max-width:420px){.order form{grid-template-columns:1fr}}
 </style>
 <section class="band" id="pedido">
   <div class="wrap">
-    <div id="gracias" hidden style="background:#1f8a4c;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:20px;font-weight:600">¡Pedido recibido! Te contactaremos pronto para confirmar precio y fecha.</div>
+    <div id="gracias" hidden style="background:#1f8a4c;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:20px;font-weight:600">¡Pedido recibido! Te contactaremos pronto para confirmar tu pedido y el retiro.</div>
     <h2>Haz tu pedido</h2>
-    <p style="color:var(--mut);max-width:44em;margin:0 0 22px">Completa los datos y toca Enviar pedido: nos llega al instante. Si prefieres, también puedes mandarlo por WhatsApp. Te confirmamos el precio final y pagas por <a href="#pago">transferencia</a>.</p>
-    <div class="order">
-      <form id="f" novalidate method="POST" action="https://formsubmit.co/2b97126f6c6e1d7a29ac79dd721d9a6e">
-        <input type="hidden" name="_subject" id="h-subject" value="Nuevo pedido web">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" id="h-next" value="">
-        <input type="hidden" name="Producto" id="h-prod">
-        <input type="hidden" name="Precio" id="h-quote">
-        <input type="hidden" name="Pago" id="h-pay">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <label>Tu nombre<input id="o-name" name="Nombre" autocomplete="name" placeholder="Ej: Camila Rojas"></label>
-        <label>Teléfono<input id="o-phone" name="Telefono" type="tel" autocomplete="tel" placeholder="+56 9 ..."></label>
-        <label class="full">Correo (opcional)<input id="o-mail" name="email" type="email" autocomplete="email" placeholder="para responderte por correo"></label>
-        <label class="full">Producto<select id="o-prod"></select></label>
-        <label>Color<select id="o-color" name="Color"></select></label>
-        <label>Cantidad<input id="o-qty" name="Cantidad" type="number" min="1" value="1" inputmode="numeric"></label>
-        <label class="full">Punto de retiro<select id="o-deliv" name="Entrega"><option>Retiro en La Serena</option></select></label>
-        <p class="full note" style="margin:0;font-size:15px">El lugar, día y hora de retiro te los confirmamos al aceptar el pedido. Por ahora no hacemos envíos.</p>
-        <label class="full" id="o-linkrow" hidden>Link del modelo<input id="o-link" name="Link_modelo" type="url" placeholder="Printables, MakerWorld, Thingiverse o Google Drive"></label>
-        <p class="full note" id="o-filenote" hidden style="margin:0;font-size:15px">¿Tienes el archivo en tu computador? Pon el link si lo tienes en la nube, o mándanos el .STL o .3MF por WhatsApp o respondiendo nuestro correo de confirmación.</p>
-        <label class="full">Detalles<textarea id="o-notes" name="Detalles" placeholder="Tamaño, cantidad de piezas, uso que le darás..."></textarea></label>
-        <p class="full paybox" id="o-pay"></p>
+    <p style="color:var(--mut);max-width:44em;margin:0 0 22px">Elige tu producto, deja tus datos y te confirmamos por WhatsApp o correo. Pagas por <a href="#pago">transferencia</a> y retiras en La Serena.</p>
+    <form id="f" class="order" novalidate method="POST" action="https://formsubmit.co/2b97126f6c6e1d7a29ac79dd721d9a6e">
+      <input type="hidden" name="_subject" id="h-subject" value="Nuevo pedido web">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="h-next" value="">
+      <input type="hidden" name="Producto" id="h-prod">
+      <input type="hidden" name="Color" id="o-color">
+      <input type="hidden" name="Precio" id="h-quote">
+      <input type="hidden" name="Entrega" id="o-deliv" value="Retiro en La Serena">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="box">
+        <h3><span>1</span>Tu producto</h3>
+        <label>Producto<select id="o-prod"></select></label>
+        <div class="sel" id="o-sel"></div>
+        <p class="lbl">Color</p>
+        <div class="swatches" id="o-sw"></div>
+        <p class="lbl">Cantidad</p>
+        <div class="qty"><button type="button" id="q-minus" aria-label="Menos">−</button><input id="o-qty" name="Cantidad" type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad"><button type="button" id="q-plus" aria-label="Más">+</button></div>
+        <div class="sum"><span>Total</span><strong id="o-total"></strong></div>
+      </div>
+      <div class="box">
+        <h3><span>2</span>Tus datos</h3>
+        <label>Nombre<input id="o-name" name="Nombre" autocomplete="name" placeholder="Ej: Camila Rojas"></label>
+        <label>Teléfono / WhatsApp<input id="o-phone" name="Telefono" type="tel" autocomplete="tel" placeholder="+56 9 ..."></label>
+        <label>Correo (opcional)<input id="o-mail" name="email" type="email" autocomplete="email"></label>
+        <label>Comentarios (opcional)<textarea id="o-notes" name="Detalles" placeholder="Algo que debamos saber"></textarea></label>
+        <p class="note" style="margin:0;font-size:15px">Retiro en La Serena: te confirmamos lugar, día y hora. Se paga el 100% por transferencia antes de imprimir.</p>
         <p class="err" id="o-err" role="alert"></p>
-        <button class="btn full" id="o-mailbtn" type="submit">Enviar pedido</button>
-        <a class="btn alt full" id="o-send" href="#" target="_blank" rel="noopener">O enviarlo por WhatsApp</a>
-      </form>
-      <aside class="preview">
-        <strong>Resumen de tu pedido</strong>
-        <div class="bubble" id="o-prev"></div>
-        <button class="btn alt" id="o-copy" type="button" style="width:100%">Copiar mensaje</button>
-        <p class="note" id="o-wa" style="margin:12px 0 0"></p>
-      </aside>
-    </div>
+        <button class="btn" id="o-mailbtn" type="submit" style="width:100%">Enviar pedido</button>
+        <p class="wa">¿Prefieres WhatsApp? <a id="o-send" href="#" target="_blank" rel="noopener">Envíalo por WhatsApp</a></p>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -297,78 +311,61 @@ function drawCat(){
   <button class="btn" type="button" data-pick="${i.id}">Pedir</button></div></div></article>`).join('');
 }
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curCat=b.dataset.c;drawCat()});
-$('cat').addEventListener('click',e=>{const d=e.target.closest('[data-img]');if(d){const pic=d.closest('.pic');pic.querySelector('img').src=d.dataset.img;pic.querySelectorAll('[data-img]').forEach(x=>x.setAttribute('aria-pressed',x===d));return}const b=e.target.closest('[data-pick]');if(!b)return;$('o-prod').value=b.dataset.pick;quoted=null;setColors();upd();$('pedido').scrollIntoView()});
+$('cat').addEventListener('click',e=>{const d=e.target.closest('[data-img]');if(d){const pic=d.closest('.pic');pic.querySelector('img').src=d.dataset.img;pic.querySelectorAll('[data-img]').forEach(x=>x.setAttribute('aria-pressed',x===d));return}const b=e.target.closest('[data-pick]');if(!b)return;$('o-prod').value=b.dataset.pick;setColors();upd();$('pedido').scrollIntoView()});
 drawCat();
 
-let quoted=null;
-
 // Pedido
+const HEX={'Negro':'#1b1b1b','Blanco':'#f4f4f2','Rojo':'#e4002b','Gris':'#9a9ca1','Otro (a pedido)':'conic-gradient(#e4002b,#f2c230,#3fa35b,#5b8fd1,#7b5cd6,#e4002b)','Rojo (blando)':'#e4002b','Amarillo (medio)':'#f2c230','Blanco (duro)':'#f4f4f2','Verde (intermedio)':'#3fa35b','Azul (lluvia)':'#2f7fe0'};
 $('o-prod').innerHTML=ITEMS.map(i=>`<option value="${i.id}">${esc(i.n)}${i.p?' · '+clp(i.p):''}</option>`).join('');
-function setColors(){const it=ITEMS.find(i=>i.id===$('o-prod').value);const cs=(it&&it.colors)||COLORS;const cur=$('o-color').value;$('o-color').innerHTML=cs.map(c=>`<option>${esc(c)}</option>`).join('');if(cs.includes(cur))$('o-color').value=cur}
-setColors();
-$('o-prod').addEventListener('change',()=>{setColors();upd()});
-const fmtDate=v=>{if(!v)return'';const[y,m,d]=v.split('-');return `${d}-${m}-${y}`};
-function pay(){
- const it=ITEMS.find(i=>i.id===$('o-prod').value)||ITEMS[0];
- const q=Math.max(1,Math.floor(+$('o-qty').value||1));
- if(it.id==='medida'){
-  if(quoted&&quoted.q===q)return {txt:'Anticipo 50%: '+clp(quoted.total/2)+' (de '+clp(quoted.total)+')',short:'Anticipo 50%'};
-  return {txt:'Anticipo 50% del precio que te confirmemos',short:'Anticipo 50%'};
- }
- return {txt:it.p?'Pago 100% antes de imprimir: '+clp(it.p*q):'Pago 100% del precio que te confirmemos, antes de imprimir',short:'Pago 100%'};
+const cur=()=>ITEMS.find(i=>i.id===$('o-prod').value)||ITEMS[0];
+const qn=()=>Math.max(1,Math.floor(+$('o-qty').value||1));
+function setColors(){
+ const it=cur(),cs=it.colors||COLORS;
+ if(!cs.includes($('o-color').value))$('o-color').value=cs[0];
+ $('o-sw').innerHTML=cs.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===$('o-color').value}"><i style="background:${HEX[c]||'#ccc'}"></i>${esc(c)}</button>`).join('');
+ $('o-sel').innerHTML=(it.img?`<img src="${it.img}" alt="">`:`<div class="ph">${svg[it.pic]||''}</div>`)+`<div><b>${esc(it.n)}</b><em>${it.p?clp(it.p)+' c/u':'Precio a confirmar'}</em></div>`;
 }
+$('o-sw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;$('o-color').value=b.dataset.c;setColors();upd()});
+$('q-minus').addEventListener('click',()=>{$('o-qty').value=Math.max(1,qn()-1);upd()});
+$('q-plus').addEventListener('click',()=>{$('o-qty').value=qn()+1;upd()});
+$('o-prod').addEventListener('change',()=>{setColors();upd()});
+function pay(){const it=cur();return {txt:it.p?'Pago 100% antes de imprimir: '+clp(it.p*qn()):'Pago 100% del precio que te confirmemos, antes de imprimir'}}
 function msg(){
- const it=ITEMS.find(i=>i.id===$('o-prod').value)||ITEMS[0];
- const q=Math.max(1,Math.floor(+$('o-qty').value||1));
- const L=['Hola! Quiero hacer un pedido 🖨️','',
-  'Producto: '+it.n,
-  'Cantidad: '+q,
-  'Color: '+$('o-color').value];
- if(it.id==='medida'&&quoted&&quoted.q===q)L.push(`Cotización web: ${quoted.g} g, ${quoted.h} h en ${quoted.m.n} = ${clp(quoted.total)}`);
-
- if(it.id==='medida'&&$('o-link').value.trim())L.push('Modelo: '+$('o-link').value.trim());
- L.push(pay().txt);
- L.push('Retiro: '+$('o-deliv').value);
- if($('o-notes').value.trim())L.push('Detalles: '+$('o-notes').value.trim());
+ const it=cur(),q=qn();
+ const L=['Hola! Quiero hacer un pedido 🖨️','','Producto: '+it.n,'Color: '+$('o-color').value,'Cantidad: '+q];
+ if(it.p)L.push('Total: '+clp(it.p*q));
+ L.push('Retiro en La Serena');
+ if($('o-notes').value.trim())L.push('Comentarios: '+$('o-notes').value.trim());
  L.push('','Nombre: '+($('o-name').value.trim()||'—'));
  if($('o-phone').value.trim())L.push('Teléfono: '+$('o-phone').value.trim());
  if($('o-mail').value.trim())L.push('Correo: '+$('o-mail').value.trim());
  return L.join('\n');
 }
 function upd(){
- const isF=$('o-prod').value==='medida';$('o-linkrow').hidden=!isF;$('o-filenote').hidden=!isF;
- const t=msg();
- $('o-prev').textContent=t;
- $('o-pay').textContent=pay().txt+'. Imprimimos al recibir el pago.';
- $('o-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+ const it=cur();
+ $('o-total').textContent=it.p?clp(it.p*qn()):'A confirmar';
+ $('o-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
 }
-['o-name','o-phone','o-mail','o-link','o-prod','o-color','o-qty','o-deliv','o-notes'].forEach(id=>$(id).addEventListener('input',upd));
+['o-name','o-phone','o-mail','o-qty','o-notes'].forEach(id=>$(id).addEventListener('input',upd));
 function check(){
  if(!$('o-name').value.trim()){$('o-err').textContent='Escribe tu nombre para enviar el pedido.';$('o-name').focus();return false}
  if(!$('o-phone').value.trim()&&!$('o-mail').value.trim()){$('o-err').textContent='Déjanos un teléfono o correo para confirmarte el pedido.';$('o-phone').focus();return false}
- if($('o-prod').value==='medida'&&!$('o-link').value.trim()&&!$('o-notes').value.trim()){$('o-err').textContent='Pon el link de tu modelo, o en Detalles avísanos que nos mandarás el archivo.';$('o-link').focus();return false}
  $('o-err').textContent='';return true;
 }
 $('o-send').addEventListener('click',e=>{if(!check())e.preventDefault()});
 $('f').addEventListener('submit',e=>{
  if(!check()){e.preventDefault();return}
- const it=ITEMS.find(i=>i.id===$('o-prod').value)||ITEMS[0];
- const q=Math.max(1,Math.floor(+$('o-qty').value||1));
+ const it=cur(),q=qn();
+ $('o-qty').value=q;
  $('h-prod').value=it.n;
- $('h-quote').value=(it.id==='medida'&&quoted&&quoted.q===q)?`${quoted.g} g, ${quoted.h} h en ${quoted.m.n} = ${clp(quoted.total)}`:(it.p?clp(it.p*q):'a cotizar');
- $('h-pay').value=pay().txt;
+ $('h-quote').value=it.p?clp(it.p*q):'a confirmar';
  $('h-subject').value='Nuevo pedido web: '+it.n+' x'+q+' - '+$('o-name').value.trim();
  $('h-next').value=location.href.split('#')[0]+'#gracias';
  if(window.top!==window){e.preventDefault();$('o-err').textContent='Vista previa: el envío al correo funcionará cuando la página esté publicada en internet.'}
 });
-$('o-copy').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(msg());$('o-copy').textContent='¡Copiado!'}catch(_){$('o-copy').textContent='No se pudo copiar'}
- setTimeout(()=>$('o-copy').textContent='Copiar mensaje',1800);
-});
 const waTxt='+'+WA.replace(/^(\d{2})(\d)(\d{4})(\d{4})$/,'$1 $2 $3 $4');
-$('o-wa').textContent='Se envía al WhatsApp '+waTxt+'.';
 $('f-wa').textContent='WhatsApp '+waTxt;
-upd();
+setColors();upd();
 if(location.hash==='#gracias'){$('gracias').hidden=false;$('pedido').scrollIntoView()}
 
 // Pago por transferencia
